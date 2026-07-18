@@ -1,0 +1,14 @@
+# Aso Measurement Service - core dependencies (Python 3.11+)
+# The formula and LLM estimators need only these; ML libs are optional
+# (see requirements-ml.txt) and imported lazily by the trained-model path.
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.30
+pydantic>=2.9
+pydantic-settings>=2.5
+python-multipart>=0.0.9
+httpx>=0.27
+PyJWT>=2.9
+openai>=1.50
+
+# Dev / testing
+pytest>=8.0

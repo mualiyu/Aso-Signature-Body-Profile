@@ -1,0 +1,180 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: theme('fontFamily.sans');
+  background-color: theme('colors.paper');
+  color: theme('colors.ink.DEFAULT');
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+  /* --- Layout --- */
+  .stage {
+    @apply flex min-h-screen w-full flex-col lg:flex-row;
+  }
+
+  .hero-panel {
+    @apply relative flex h-72 shrink-0 items-center justify-center overflow-hidden bg-panel
+      lg:h-screen lg:w-1/2;
+  }
+
+  .form-panel {
+    @apply relative flex flex-1 flex-col items-center bg-paper px-6 py-16 lg:h-screen lg:overflow-y-auto lg:px-10;
+  }
+
+  .form-col {
+    @apply mx-auto my-auto w-full max-w-[440px];
+  }
+
+  .topbar {
+    @apply absolute left-0 top-0 z-20 flex items-center gap-3 px-7 py-5;
+  }
+
+  .brand {
+    @apply text-[17px] font-semibold tracking-tight text-ink;
+  }
+
+  /* --- Typography --- */
+  .h-title {
+    @apply text-[26px] font-medium leading-[1.32] text-ink;
+  }
+
+  .h-section {
+    @apply text-[20px] font-medium leading-snug text-ink;
+  }
+
+  .field-label {
+    @apply text-[11px] font-medium uppercase tracking-[0.14em] text-ink-muted;
+  }
+
+  .subtle {
+    @apply text-[13px] leading-relaxed text-ink-muted;
+  }
+
+  /* --- Buttons --- */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-charcoal px-8 py-3.5
+      text-[13px] font-medium tracking-wide text-white transition-all duration-200
+      hover:bg-charcoal-hover
+      disabled:cursor-not-allowed disabled:bg-disabled disabled:text-ink-faint;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-panel-line
+      bg-paper px-6 py-3.5 text-[13px] font-medium tracking-wide text-ink-soft transition-all
+      duration-200 hover:border-ink-faint hover:bg-panel-soft;
+  }
+
+  /* --- Inputs --- */
+  .field-input {
+    @apply w-full rounded-xl border border-panel-line bg-paper px-4 py-3 text-[15px] text-ink
+      outline-none transition-all duration-200
+      placeholder:text-ink-faint
+      focus:border-ink focus:ring-2 focus:ring-ink/5;
+  }
+
+  /* --- Chips --- */
+  .chip {
+    @apply cursor-pointer select-none rounded-full border border-panel-line bg-paper px-4 py-2
+      text-[13px] text-ink-soft transition-all duration-200 hover:border-ink-faint;
+  }
+
+  .chip-active {
+    @apply border-ink bg-ink text-white;
+  }
+
+  /* --- Cards / badges --- */
+  .measure-card {
+    @apply rounded-xl border border-panel-line bg-paper p-4 transition-all duration-200;
+  }
+
+  .badge-estimated {
+    @apply rounded-full bg-panel-soft px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-ink-faint;
+  }
+
+  .badge-confirmed {
+    @apply rounded-full bg-accent-soft px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-accent-dark;
+  }
+}
+
+/* --- Step transitions --- */
+.step-enter-active,
+.step-leave-active {
+  transition: opacity 0.35s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.step-enter-from {
+  opacity: 0;
+  transform: translateX(24px);
+}
+.step-leave-to {
+  opacity: 0;
+  transform: translateX(-24px);
+  position: absolute;
+  inset: 0;
+}
+
+/* --- Staggered list reveal --- */
+.stagger-enter-active {
+  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.stagger-enter-from {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+/* --- Hero cross-fade --- */
+.hero-enter-active,
+.hero-leave-active {
+  transition: opacity 0.5s ease;
+}
+.hero-enter-from,
+.hero-leave-to {
+  opacity: 0;
+}
+
+/* --- Modal transition --- */
+.modal-enter-active,
+.modal-leave-active {
+  transition: opacity 0.25s ease;
+}
+.modal-enter-active .modal-panel,
+.modal-leave-active .modal-panel {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+}
+.modal-enter-from,
+.modal-leave-to {
+  opacity: 0;
+}
+.modal-enter-from .modal-panel,
+.modal-leave-to .modal-panel {
+  transform: scale(0.96) translateY(8px);
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .step-enter-from,
+  .step-leave-to,
+  .stagger-enter-from {
+    transform: none !important;
+  }
+}

@@ -1,0 +1,15 @@
+# Optional ML dependencies - only needed to TRAIN or SERVE a trained model
+# (app/training/train_baseline.py and the `model` estimator). The service runs
+# fine without these on the formula/LLM paths.
+#
+#   pip install -r requirements-ml.txt
+#
+numpy>=1.26
+scikit-learn>=1.4
+joblib>=1.3
+
+# Optional: only needed to read Stata (.dta) / SPSS (.sav) exports directly in
+# prepare_steps.py / prepare_dhs.py. CSV exports from WHO STEPS / DHS need none
+# of these. Uncomment to enable:
+# pandas>=2.1
+# pyreadstat>=1.2   # required for .sav; pandas reads .dta on its own
