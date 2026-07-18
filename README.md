@@ -14,6 +14,9 @@ It is a fully separate project from the Bagisto store. Bagisto only:
 [Store Integration Guide](docs/INTEGRATION.md) (token minting, callback
 verification, consent handling, and the pre-go-live hardening checklist).
 
+**Deploying to Namecheap cPanel?** See [docs/DEPLOY_CPANEL.md](docs/DEPLOY_CPANEL.md)
+(builds the SPA locally, bridges ASGI→WSGI via `passenger_wsgi.py`).
+
 ## Architecture
 
 ```
