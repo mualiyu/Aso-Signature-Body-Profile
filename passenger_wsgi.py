@@ -1,15 +1,3 @@
-"""Passenger (WSGI) entry point for cPanel "Setup Python App" deployments.
-
-cPanel/Passenger speaks WSGI, but this service is an ASGI (FastAPI) app, so we
-wrap it with a2wsgi's ASGIMiddleware (a tiny pure-Python bridge, pinned in
-requirements.txt). Local dev and Docker still use uvicorn directly and ignore
-this file.
-
-In the cPanel Python App form set:
-    Application startup file : passenger_wsgi.py
-    Application Entry point  : application
-"""
-
 import os
 import sys
 
