@@ -10,9 +10,5 @@ httpx>=0.27
 PyJWT>=2.9
 openai>=1.50
 
-# ASGI->WSGI bridge for cPanel/Passenger ("Setup Python App"). Harmless
-# elsewhere; local dev and Docker run uvicorn directly and don't import it.
-a2wsgi>=1.10
-
 # Dev / testing
 pytest>=8.0
