@@ -74,7 +74,7 @@ app.include_router(complete.router, prefix="/v1")
 
 
 # --- SPA hosting ------------------------------------------------------------
-STATIC_DIR = os.path.join(os.path.dirname(__file__), "static")
+STATIC_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "static"))
 _ASSETS_DIR = os.path.join(STATIC_DIR, "assets")
 _INDEX_FILE = os.path.join(STATIC_DIR, "index.html")
 
@@ -98,10 +98,19 @@ async def spa_root():
 
 @app.get("/{full_path:path}", include_in_schema=False)
 async def spa_fallback(full_path: str):
-    """Serve the SPA for client-side routes; never shadow the /v1 API."""
+    """Serve a real static file if one exists (e.g. /hockerty/*.jpg, favicon),
+    else the SPA index for client-side routing. Never shadow the /v1 API or the
+    mounted /assets."""
 
     if full_path.startswith("v1") or full_path.startswith("assets"):
         return JSONResponse({"detail": "Not Found"}, status_code=404)
+
+    # Public files Vite copied to the SPA root live under STATIC_DIR. Serve them
+    # directly, guarding against path traversal (e.g. "../config.py").
+    if full_path:
+        candidate = os.path.normpath(os.path.join(STATIC_DIR, full_path))
+        if candidate.startswith(STATIC_DIR + os.sep) and os.path.isfile(candidate):
+            return FileResponse(candidate)
 
     if os.path.exists(_INDEX_FILE):
         return FileResponse(_INDEX_FILE)
