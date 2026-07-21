@@ -1,0 +1,23 @@
+---
+deployment:
+  tasks:
+    # --- Edit these two paths only if your cPanel user / domain / Python version differ ---
+    - export DEPLOYPATH=/home/asosqtzl/body-profile.asosignature.com
+    - export VENV=/home/asosqtzl/virtualenv/body-profile.asosignature.com/3.11/bin
+
+    # Copy the application code into the Passenger app root (clean the app dir
+    # each time so deleted files don't linger). Never touches .htaccess or the venv.
+    - /bin/rm -rf $DEPLOYPATH/app
+    - /bin/cp -R app $DEPLOYPATH/
+    - /bin/cp passenger_wsgi.py $DEPLOYPATH/
+    - /bin/cp requirements.txt $DEPLOYPATH/
+
+    # Ensure the writable data directory exists (submissions.jsonl); never overwritten.
+    - /bin/mkdir -p $DEPLOYPATH/data
+
+    # Install / refresh dependencies in the app's virtualenv.
+    - $VENV/pip install -r $DEPLOYPATH/requirements.txt
+
+    # Restart the Passenger (Python) app so it loads the new code.
+    - /bin/mkdir -p $DEPLOYPATH/tmp
+    - /bin/touch $DEPLOYPATH/tmp/restart.txt
