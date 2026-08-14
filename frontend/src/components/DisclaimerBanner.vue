@@ -17,9 +17,13 @@ defineProps({
   >
     <span aria-hidden="true" class="mt-px text-[15px] leading-none">⚠️</span>
     <p class="text-[12.5px] leading-relaxed text-accent-dark">
-      These are <span class="font-semibold">AI estimates</span> from a model that's still
+      <!-- These are <span class="font-semibold">AI estimates</span> from a model that's still
       learning. Please <span class="font-semibold">double-check every measurement</span> — ideally
-      against a tape measure — and edit anything that looks off before you save.
+      against a tape measure — and edit anything that looks off before you save. -->
+
+      These measurements are  <span class="font-semibold">AI-generated estimates</span> and may not be fully accurate. 
+      Please review and adjust them before confirming, especially waist, chest/bust, hip, sleeve width, armhole, 
+      and other circumference measurements.
     </p>
   </div>
 
